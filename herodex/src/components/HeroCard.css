@@ -1,0 +1,57 @@
+.snap-card {
+    width: 260px;
+    background: linear-gradient(145deg, #1b1b1b, #101010);
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 
+        0 0 20px rgba(0, 0, 0, 0.7),
+        0 0 10px rgba(0, 181, 255, 0.4);
+    transition: transform 0.2s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.snap-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 
+        0 0 25px rgba(0, 181, 255, 0.7),
+        0 0 15px rgba(255, 0, 200, 0.3);
+}
+
+.snap-card-image {
+    width: 100%;
+    height: 330px;
+    overflow: hidden;
+}
+
+.snap-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.snap-card:hover .snap-card-image img {
+    transform: scale(1.15);
+}
+
+.snap-card-content {
+    padding: 15px;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    text-shadow: 0 0 6px rgba(0,0,0,0.8);
+}
+
+.snap-card-content h2 {
+    margin: 0 0 12px 0;
+    font-size: 24px;
+    letter-spacing: 1px;
+    color: #00c8ff;
+    font-weight: 800;
+}
+
+.snap-card-content p {
+    margin: 4px 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
