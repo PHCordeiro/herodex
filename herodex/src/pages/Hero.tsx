@@ -2,40 +2,70 @@ import { useState } from "react";
 import { getHeroByName } from "../services/superhero";
 import HeroCard from "../components/HeroCard";
 
+interface HeroApi {
+    id: number;
+    name: string;
+    images: {
+        lg: string;
+    };
+    biography: {
+        fullName: string;
+    };
+    appearance: {
+        gender: string;
+        race: string;
+    };
+    work: {
+        occupation: string;
+    };
+    powerstats: {
+        intelligence: number;
+        strength: number;
+        speed: number;
+        durability: number;
+        power: number;
+        combat: number;
+    };
+}
+
 export default function Hero() {
     const [name, setName] = useState("");
-    const [heroes, setHeroes] = useState<any[]>([]);
+    const [heroes, setHeroes] = useState<HeroApi[]>([]);
 
     async function handleSearch() {
         if (!name.trim()) return;
 
         const data = await getHeroByName(name);
-
         setHeroes(data);
     }
 
     return (
         <div style={{ padding: "40px", color: "white" }}>
-            <h1>Buscar Herói</h1>
+            <div className="search-container">
+                <h1>Buscar Herói</h1>
 
-            <input
-                type="text"
-                placeholder="Digite o nome do herói"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                style={{ padding: "10px", width: "250px" }}
-            />
+                <input
+                    type="text"
+                    placeholder="Digite o nome do herói"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    onKeyDown={(e) => {
+                        if (e.key === "Enter") handleSearch();
+                    }}
+                    style={{ padding: "10px", width: "250px" }}
+                />
 
-            <button
-                onClick={handleSearch}
-                style={{
-                    marginLeft: "10px",
-                    padding: "10px 20px",
-                    cursor: "pointer",
-                }}
-            >
-                Buscar
-            </button>
+                <button
+                    onClick={handleSearch}
+                    style={{
+                        marginLeft: "10px",
+                        padding: "10px 20px",
+                        cursor: "pointer",
+                    }}
+                >
+                    Buscar
+                </button>
+            </div>
 
             <div
                 style={{
@@ -55,12 +85,15 @@ export default function Hero() {
                         gender={hero.appearance.gender}
                         race={hero.appearance.race}
                         occupation={hero.work.occupation}
+                        powerstats={hero.powerstats}
                     />
                 ))}
             </div>
 
             {heroes.length === 0 && (
-                <p style={{ marginTop: "20px" }}>Nenhum herói encontrado.</p>
+                <p style={{ marginTop: "20px", textAlign: "center" }}>
+                    Nenhum herói encontrado.
+                </p>
             )}
         </div>
     );
