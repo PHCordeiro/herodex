@@ -31,9 +31,12 @@ interface HeroApi {
 export default function Hero() {
     const [name, setName] = useState("");
     const [heroes, setHeroes] = useState<HeroApi[]>([]);
+    const [hasSearched, setHasSearched] = useState(false);
 
     async function handleSearch() {
         if (!name.trim()) return;
+
+        setHasSearched(true);
 
         const data = await getHeroByName(name);
         setHeroes(data);
@@ -76,7 +79,7 @@ export default function Hero() {
                     justifyContent: "center",
                 }}
             >
-                {heroes.map(hero => (
+                {heroes.map((hero) => (
                     <HeroCard
                         key={hero.id}
                         name={hero.name}
@@ -90,9 +93,17 @@ export default function Hero() {
                 ))}
             </div>
 
-            {heroes.length === 0 && (
-                <p style={{ marginTop: "20px", textAlign: "center" }}>
-                    Nenhum herói encontrado.
+            {/* Mensagem de boas-vindas */}
+            {!hasSearched && (
+                <p style={{ marginTop: "30px", textAlign: "center", opacity: 0.8 }}>
+                    👋 Bem-vindo! Digite o nome de um herói para começar.
+                </p>
+            )}
+
+            {/* Mensagem de erro após busca */}
+            {hasSearched && heroes.length === 0 && (
+                <p style={{ marginTop: "30px", textAlign: "center" }}>
+                    ❌ Nenhum herói encontrado. Verifique o nome digitado.
                 </p>
             )}
         </div>

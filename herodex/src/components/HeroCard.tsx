@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./HeroCard.css";
 
 interface HeroCardProps {
@@ -28,8 +29,14 @@ export default function HeroCard({
     occupation,
     powerstats,
 }: HeroCardProps) {
+
+    const [flipped, setFlipped] = useState(false);
+
     return (
-        <div className="snap-card">
+        <div
+            className={`snap-card ${flipped ? "flipped" : ""}`}
+            onClick={() => setFlipped(!flipped)}
+        >
             <div className="snap-card-inner">
 
                 {/* FRENTE */}
@@ -66,4 +73,3 @@ export default function HeroCard({
         </div>
     );
 }
-
